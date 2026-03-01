@@ -1,0 +1,16 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+a = pd.read_csv("day27_boxplots.csv")
+
+plt.figure()
+a["score"].hist(bins=20)
+plt.show()
+
+plt.figure()
+sns.boxplot(x="group", y="score", data=a)
+plt.show()
+
+b = a.groupby("group")["score"].agg(["count", "mean", "median", "std"])
+print(b)
